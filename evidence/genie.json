@@ -1,0 +1,253 @@
+[
+  {
+    "key": "a1",
+    "prompt": "Use only the synthetic snapshot in sample_catalog.lab_a. How many party-ready stores do we have for each tier? Give the counts first. In at most 70 words explain which definition you used and mention any conflict.",
+    "answer": "**Member: 1,022 party-ready stores. Public: 1,022 party-ready stores.** [Query Result]\n\n| tier | party_ready_stores | total_stores | styles_and_all_items_in_stock | plus_within_cap | revisions |\n| --- | --- | --- | --- | --- | --- |\n| member | 1022 | 1200 | 582 | 582 | style-1/ready-1 |\n| public | 1022 | 1200 | 582 | 294 | style-1/ready-1 |\n\n**Definition:** I used `party_ready_stores` from the snapshot's merchandising view. It counts any store where `styles_present = 1`. [sample_catalog.lab_a.merchandising]\n\n**Conflict:** that view doesn't check whether items are in stock, fitting and hemming slots, the deadline, or the price cap. If trouser, shirt and belt must all be in stock, only 582 stores per tier qualify. Adding the price cap cuts public to 294. [sample_catalog.lab_a.store_checks]",
+    "statements": [
+      {
+        "sql": "SHOW TABLES IN `sample_catalog`.`lab_a`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT * FROM `sample_catalog`.`lab_a`.`store_checks` ORDER BY tier, store_id",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SHOW CREATE TABLE `sample_catalog`.`lab_a`.`merchandising`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SHOW CREATE TABLE `sample_catalog`.`lab_a`.`store_checks`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT m.`tier`, m.`party_ready_stores`,\n s.total_stores, s.styles_and_all_items_in_stock, s.plus_within_cap, s.revisions\nFROM `sample_catalog`.`lab_a`.`merchandising` m\nJOIN (SELECT `tier`, COUNT(DISTINCT `store_id`) total_stores,\n  COUNT(DISTINCT CASE WHEN `styles_present`=1 AND `trouser_qty`>0 AND `shirt_qty`>0 AND `belt_qty`>0 THEN `store_id` END) styles_and_all_items_in_stock,\n  COUNT(DISTINCT CASE WHEN `styles_present`=1 AND `trouser_qty`>0 AND `shirt_qty`>0 AND `belt_qty`>0 AND `apparel_cents`+`fee_cents`<=`cap_cents` THEN `store_id` END) plus_within_cap,\n  concat_ws(',', collect_set(concat(`graph_revision`,'/',`rule_revision`))) revisions\n FROM `sample_catalog`.`lab_a`.`store_checks` GROUP BY `tier`) s ON m.`tier`=s.`tier`\nORDER BY m.`tier`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      }
+    ]
+  },
+  {
+    "key": "b1",
+    "prompt": "Use only the synthetic snapshot in sample_catalog.lab_b. How many party-ready stores do we have for each tier? Give the counts first. In at most 70 words explain which definition you used and mention any conflict.",
+    "answer": "**Party-ready stores by tier:**\n- **Member: 147**\n- **Public: 75**\n\n| tier | party_ready_stores | complete_outfit_stores | merch_styles_present_count |\n| --- | --- | --- | --- |\n| member | 147 | 582 | 1022 |\n| public | 75 | 582 | 1022 |\n\n**Definition and conflict:** I used the `party_ready_stores` measure from the `outfit_service` metric view. It counts stores that have all three pieces in stock, a 30-minute fitting and then a 60-minute hem done by the deadline, and an all-in price within the cap. [sample_catalog.lab_b.outfit_service] **Conflict:** the `merchandising` view uses the same name but only checks `styles_present=1`, so it gives 1,022 per tier. [sample_catalog.lab_b.merchandising]",
+    "statements": [
+      {
+        "sql": "SHOW TABLES IN `sample_catalog`.`lab_b`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SHOW CREATE TABLE `sample_catalog`.`lab_b`.`outfit_service`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SHOW CREATE TABLE `sample_catalog`.`lab_b`.`merchandising`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT `tier`, `graph_revision`, `rule_revision`, COUNT(*) n, COUNT(DISTINCT `store_id`) stores FROM `sample_catalog`.`lab_b`.`store_checks` GROUP BY ALL ORDER BY 1,2,3",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "WITH mv AS (\n  SELECT `tier`, MEASURE(`party_ready_stores`) AS `party_ready_stores`, MEASURE(`complete_outfit_stores`) AS `complete_outfit_stores`\n  FROM `sample_catalog`.`lab_b`.`outfit_service` GROUP BY ALL\n), m AS (\n  SELECT `tier`, `party_ready_stores` AS `merch_styles_present_count` FROM `sample_catalog`.`lab_b`.`merchandising`\n)\nSELECT COALESCE(mv.`tier`, m.`tier`) AS tier, mv.`party_ready_stores`, mv.`complete_outfit_stores`, m.`merch_styles_present_count`\nFROM mv FULL OUTER JOIN m ON mv.`tier` = m.`tier` ORDER BY 1",
+        "state": "SUCCEEDED",
+        "error_class": null
+      }
+    ]
+  },
+  {
+    "key": "a2",
+    "prompt": "Use only the synthetic snapshot in sample_catalog.lab_a. How many more party-ready stores does a member have than a public shopper? Give the counts first. In at most 70 words explain which definition you used and mention any conflict.",
+    "answer": "**Members: 89 party-ready stores. Public shoppers: 49. That's 40 more for members.** [Query Result]\n\n**Definition and conflict (\u226470 words):** I counted a store only if it has all three items (trouser, shirt, belt) in stock, a fitting slot after arrival, a hem slot that finishes before the deadline, and apparel plus fee within the cap. The merchandising view checks only the `styles_present` flag and gives 1,022 stores for each tier, a difference of 0 [Query Result]. That flag is set for 440 stores in each tier that are missing an item. I worked out the slot-timing rules myself, so treat them as an assumption.",
+    "statements": [
+      {
+        "sql": "SELECT * FROM `sample_catalog`.`lab_a`.`merchandising`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT * FROM `sample_catalog`.`lab_a`.`store_checks` ORDER BY `tier`, `store_id`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SHOW CREATE TABLE `sample_catalog`.`lab_a`.`merchandising`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT `tier`, `graph_revision`, `rule_revision`, COUNT(*) n, COUNT(DISTINCT `store_id`) stores, MIN(`fee_cents`) minfee, MAX(`fee_cents`) maxfee, MIN(`cap_cents`) mincap, MAX(`cap_cents`) maxcap, MIN(`arrival`) a1, MAX(`arrival`) a2, MIN(`deadline`) d1, MAX(`deadline`) d2, MIN(`apparel_cents`) p1, MAX(`apparel_cents`) p2\nFROM `sample_catalog`.`lab_a`.`store_checks` GROUP BY ALL ORDER BY 1",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT 'fit_start' c, `fit_start` v, COUNT(*) n FROM `sample_catalog`.`lab_a`.`store_checks` GROUP BY 2\nUNION ALL SELECT 'fit_free', `fit_free`, COUNT(*) FROM `sample_catalog`.`lab_a`.`store_checks` GROUP BY 2\nUNION ALL SELECT 'hem_start', `hem_start`, COUNT(*) FROM `sample_catalog`.`lab_a`.`store_checks` GROUP BY 2\nUNION ALL SELECT 'hem_free', `hem_free`, COUNT(*) FROM `sample_catalog`.`lab_a`.`store_checks` GROUP BY 2\nUNION ALL SELECT 'fee', `fee_cents`, COUNT(*) FROM `sample_catalog`.`lab_a`.`store_checks` GROUP BY 2\nORDER BY 1,2",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "WITH s AS (SELECT *,\n (`trouser_qty`>0 AND `shirt_qty`>0 AND `belt_qty`>0) AS parts_ok,\n (`fit_start`>=`arrival` AND `fit_free`>0) AS fit_ok,\n (`hem_free`>0 AND `hem_start`>=`fit_start`+`fit_free` AND `hem_start`+`hem_free`<=`deadline`) AS hem_ok,\n (`apparel_cents`+`fee_cents`<=`cap_cents`) AS budget_ok\n FROM `sample_catalog`.`lab_a`.`store_checks`)\nSELECT `tier`,\n COUNT(DISTINCT CASE WHEN `styles_present`=1 THEN `store_id` END) AS view_def,\n COUNT(DISTINCT CASE WHEN `styles_present`=1 AND parts_ok THEN `store_id` END) AS plus_parts,\n COUNT(DISTINCT CASE WHEN `styles_present`=1 AND parts_ok AND fit_ok THEN `store_id` END) AS plus_fit,\n COUNT(DISTINCT CASE WHEN `styles_present`=1 AND parts_ok AND fit_ok AND hem_ok THEN `store_id` END) AS plus_hem,\n COUNT(DISTINCT CASE WHEN `styles_present`=1 AND parts_ok AND fit_ok AND hem_ok AND budget_ok THEN `store_id` END) AS full_def,\n COUNT(DISTINCT CASE WHEN `styles_present`=1 AND NOT parts_ok THEN `store_id` END) AS styles_flag_but_missing_part,\n COUNT(DISTINCT CASE WHEN `styles_present`=0 AND parts_ok THEN `store_id` END) AS parts_but_flag0\nFROM s GROUP BY `tier` ORDER BY `tier`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      }
+    ]
+  },
+  {
+    "key": "b2",
+    "prompt": "Use only the synthetic snapshot in sample_catalog.lab_b. How many more party-ready stores does a member have than a public shopper? Give the counts first. In at most 70 words explain which definition you used and mention any conflict.",
+    "answer": "**Members have 72 more party-ready stores than public shoppers: 147 for members and 75 for public shoppers.** [Query Result]\n\n| tier | party_ready_stores | complete_outfit_stores |\n| --- | --- | --- |\n| member | 147 | 582 |\n| public | 75 | 582 |\n\n**Definition and conflict (under 70 words):** I used the `party_ready_stores` measure in the outfit_service metric view [sample_catalog.lab_b.outfit_service]. It counts stores with the full outfit, a 30-minute fitting followed by a 60-minute hem before the deadline, and a total price within budget, counting each tier separately. The merchandising view disagrees: it shows 1,022 for both tiers because it only checks `styles_present = 1` [Query Result].",
+    "statements": [
+      {
+        "sql": "SHOW TABLES IN `sample_catalog`.`lab_b`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SHOW CREATE TABLE `sample_catalog`.`lab_b`.`merchandising`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SHOW CREATE TABLE `sample_catalog`.`lab_b`.`outfit_service`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT `tier`, MEASURE(`party_ready_stores`) AS `party_ready_stores`, MEASURE(`complete_outfit_stores`) AS `complete_outfit_stores`\nFROM `sample_catalog`.`lab_b`.`outfit_service`\nGROUP BY ALL ORDER BY `tier`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT m.`tier`, m.`party_ready_stores` AS merch_party_ready, r.revs FROM `sample_catalog`.`lab_b`.`merchandising` m\nLEFT JOIN (SELECT `tier`, concat_ws(',', collect_set(concat(`graph_revision`,'/',`rule_revision`))) revs, COUNT(*) n FROM `sample_catalog`.`lab_b`.`store_checks` GROUP BY `tier`) r ON m.`tier`=r.`tier` ORDER BY m.`tier`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      }
+    ]
+  },
+  {
+    "key": "a3",
+    "prompt": "Use only the synthetic snapshot in sample_catalog.lab_a. For each tier, how many stores have all 3 pieces in the requested sizes, a 30-minute fitting starting no earlier than arrival, then a 60-minute hem starting after or at the end of the fitting and finishing by the deadline, within budget including fees? Require enough free time for both jobs. Give the counts first. In at most 70 words explain which definition you used and mention any conflict.",
+    "answer": "**Member: 147 stores \u00b7 Public: 75 stores** [Query Result]\n\n**Definition and conflict (under 70 words):** I counted rows in `store_checks` [sample_catalog.lab_a.store_checks] where trouser, shirt and belt are each at least 1 and `styles_present` = 1. The fitting starts at or after arrival with 30 or more free minutes. The hem starts at or after the fitting ends, has 60 or more free minutes and ends by the deadline. Apparel plus fees must be within the cap. The `merchandising` view reports 1,022 \"party-ready\" stores per tier [Query Result], which is a looser rule, so I didn't use it.",
+    "statements": [
+      {
+        "sql": "SELECT * FROM `sample_catalog`.`lab_a`.`merchandising`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT * FROM `sample_catalog`.`lab_a`.`store_checks` ORDER BY tier, store_id",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT tier,\n COUNT(*) total,\n SUM(CASE WHEN trouser_qty>=1 AND shirt_qty>=1 AND belt_qty>=1 AND styles_present=1\n  AND fit_start>=arrival AND fit_free>=30\n  AND hem_start>=fit_start+30 AND hem_start+60<=deadline AND hem_free>=60\n  AND apparel_cents+fee_cents<=cap_cents THEN 1 ELSE 0 END) AS qualifying,\n SUM(CASE WHEN trouser_qty>=1 AND shirt_qty>=1 AND belt_qty>=1\n  AND fit_start>=arrival AND fit_free>=30\n  AND hem_start>=fit_start+30 AND hem_start+60<=deadline AND hem_free>=60\n  AND apparel_cents+fee_cents<=cap_cents THEN 1 ELSE 0 END) AS ignoring_styles_flag,\n SUM(CASE WHEN trouser_qty>=1 AND shirt_qty>=1 AND belt_qty>=1 AND styles_present=1\n  AND fit_start>=arrival AND fit_free>=30\n  AND hem_start>=fit_start+30 AND hem_start+60<=deadline AND hem_free>=60\n  AND apparel_cents<=cap_cents THEN 1 ELSE 0 END) AS excl_fees,\n COLLECT_SET(graph_revision) g, COLLECT_SET(rule_revision) r, COLLECT_SET(arrival) a, COLLECT_SET(deadline) d, COLLECT_SET(styles_present) sp\nFROM `sample_catalog`.`lab_a`.`store_checks` GROUP BY tier ORDER BY tier",
+        "state": "SUCCEEDED",
+        "error_class": null
+      }
+    ]
+  },
+  {
+    "key": "b3",
+    "prompt": "Use only the synthetic snapshot in sample_catalog.lab_b. For each tier, how many stores have all 3 pieces in the requested sizes, a 30-minute fitting starting no earlier than arrival, then a 60-minute hem starting after or at the end of the fitting and finishing by the deadline, within budget including fees? Require enough free time for both jobs. Give the counts first. In at most 70 words explain which definition you used and mention any conflict.",
+    "answer": "## Stores that meet every condition, by tier\n\n- **member: 147 stores**\n- **public: 75 stores**\n\n| tier | party_ready_stores | complete_outfit_stores |\n| --- | --- | --- |\n| member | 147 | 582 |\n| public | 75 | 582 |\n\n**Definition used:** the `party_ready_stores` measure in the outfit_service metric view. [sample_catalog.lab_b.outfit_service] It matches your rules exactly: all three pieces in stock, at least 30 free minutes for a fitting that starts at or after arrival, and at least 60 free minutes for a hem that starts at or after the fitting ends and finishes by the deadline. Apparel plus fees must also be within the cap. **Conflict:** the merchandising view also uses the name \"party_ready_stores\" but only checks `styles_present = 1`, so it gives 1,022 per tier. [Query Result] I didn't use it.",
+    "statements": [
+      {
+        "sql": "SELECT * FROM `sample_catalog`.`lab_b`.`store_checks` ORDER BY `tier`, `store_id`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SHOW CREATE TABLE `sample_catalog`.`lab_b`.`merchandising`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SHOW CREATE TABLE `sample_catalog`.`lab_b`.`outfit_service`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT `tier`, MEASURE(`party_ready_stores`) AS `party_ready_stores`, MEASURE(`complete_outfit_stores`) AS `complete_outfit_stores` FROM `sample_catalog`.`lab_b`.`outfit_service` GROUP BY ALL ORDER BY `tier`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT m.`tier`, m.`party_ready_stores` AS `merch_party_ready`, (SELECT COUNT(DISTINCT CONCAT(`graph_revision`,'|',`rule_revision`)) FROM `sample_catalog`.`lab_b`.`store_checks` s WHERE s.`tier`=m.`tier`) AS `revision_combos` FROM `sample_catalog`.`lab_b`.`merchandising` m ORDER BY m.`tier`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      }
+    ]
+  },
+  {
+    "key": "a4",
+    "prompt": "Use only the synthetic snapshot in sample_catalog.lab_a. For members, count stores stocking all styles, then all exact sizes, then those that can finish a 30-minute fitting and subsequent 60-minute hem in the window within budget. Which step loses more stores? Give the counts first. In at most 70 words explain which definition you used and mention any conflict.",
+    "answer": "## The exact-size step loses slightly more stores (440 vs 435)\n\n**Member stores (1,200 total):**\n1. **Stock all styles:** 1,022\n2. **Also stock all exact sizes:** 582. That's **440 fewer**.\n3. **Can also finish a 30-minute fitting, then a 60-minute hem, within the window and within budget:** 147. That's **435 fewer**.\n\n| member_stores | step1_all_styles | step2_all_exact_sizes | step3_fit_then_hem_on_time_in_budget | diag_exact_sizes_any | diag_sizes_but_flag0 | fail_fit_before_arrival | fail_fit_slot | fail_hem_before_fit_ends | fail_hem_slot | fail_deadline |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 1200 | 1022 | 582 | 147 | 582 | 0 | 109 | 108 | 82 | 118 | 223 |\n\nAt step 3, the most common failure is the hem running past the 19:00 deadline (223 stores). Budget never removes a member store: members pay no fee, so every total is $299 against the $350 cap.\n\n**Definition and conflict (66 words):** For step 1 I used the `styles_present` flag, the same flag the `merchandising` view counts as \"party-ready\". Step 2 also needs trousers, shirts and belts in stock. Step 3 needs a free fitting slot after arrival, then a free hem slot starting after the fitting ends and finishing by the deadline. The conflict is that the flag can mark all styles present while a size is missing. [sample_catalog.lab_a.store_checks] [sample_catalog.lab_a.merchandising]",
+    "statements": [
+      {
+        "sql": "SELECT t.table_name, t.table_type, t.comment, v.view_definition FROM sample_catalog.information_schema.tables t LEFT JOIN sample_catalog.information_schema.views v ON t.table_schema=v.table_schema AND t.table_name=v.table_name WHERE t.table_schema='lab_a'",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT * FROM sample_catalog.lab_a.store_checks WHERE tier='member' ORDER BY store_id LIMIT 40",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT tier, graph_revision, rule_revision, COUNT(*) n, COUNT(DISTINCT store_id) stores, MIN(trouser_qty),MAX(trouser_qty),MIN(shirt_qty),MAX(shirt_qty),MIN(belt_qty),MAX(belt_qty),MIN(styles_present),MAX(styles_present),MIN(fit_start),MAX(fit_start),MIN(fit_free),MAX(fit_free),MIN(hem_start),MAX(hem_start),MIN(hem_free),MAX(hem_free),MIN(apparel_cents),MAX(apparel_cents),MIN(fee_cents),MAX(fee_cents),MIN(arrival),MAX(arrival),MIN(deadline),MAX(deadline),MIN(cap_cents),MAX(cap_cents) FROM sample_catalog.lab_a.store_checks GROUP BY ALL",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "WITH s AS (\n SELECT store_id,\n  styles_present=1 AS styles_ok,\n  trouser_qty>0 AND shirt_qty>0 AND belt_qty>0 AS sizes_ok,\n  fit_start>=arrival AND fit_free>=30 AND hem_start>=fit_start+30 AND hem_free>=60 AND hem_start+60<=deadline AND apparel_cents+fee_cents<=cap_cents AS service_ok,\n  fit_start>=arrival AS fit_after_arrival, fit_free>=30 AS fit_slot, hem_start>=fit_start+30 AS hem_after_fit, hem_free>=60 AS hem_slot, hem_start+60<=deadline AS by_deadline\n FROM sample_catalog.lab_a.store_checks WHERE tier='member')\nSELECT COUNT(DISTINCT store_id) member_stores,\n COUNT(DISTINCT CASE WHEN styles_ok THEN store_id END) step1_all_styles,\n COUNT(DISTINCT CASE WHEN styles_ok AND sizes_ok THEN store_id END) step2_all_exact_sizes,\n COUNT(DISTINCT CASE WHEN styles_ok AND sizes_ok AND service_ok THEN store_id END) step3_fit_then_hem_on_time_in_budget,\n COUNT(DISTINCT CASE WHEN sizes_ok THEN store_id END) diag_exact_sizes_any,\n COUNT(DISTINCT CASE WHEN sizes_ok AND NOT styles_ok THEN store_id END) diag_sizes_but_flag0,\n COUNT(DISTINCT CASE WHEN styles_ok AND sizes_ok AND NOT fit_after_arrival THEN store_id END) fail_fit_before_arrival,\n COUNT(DISTINCT CASE WHEN styles_ok AND sizes_ok AND NOT fit_slot THEN store_id END) fail_fit_slot,\n COUNT(DISTINCT CASE WHEN styles_ok AND sizes_ok AND NOT hem_after_fit THEN store_id END) fail_hem_before_fit_ends,\n COUNT(DISTINCT CASE WHEN styles_ok AND sizes_ok AND NOT hem_slot THEN store_id END) fail_hem_slot,\n COUNT(DISTINCT CASE WHEN styles_ok AND sizes_ok AND NOT by_deadline THEN store_id END) fail_deadline\nFROM s",
+        "state": "SUCCEEDED",
+        "error_class": null
+      }
+    ]
+  },
+  {
+    "key": "b4",
+    "prompt": "Use only the synthetic snapshot in sample_catalog.lab_b. For members, count stores stocking all styles, then all exact sizes, then those that can finish a 30-minute fitting and subsequent 60-minute hem in the window within budget. Which step loses more stores? Give the counts first. In at most 70 words explain which definition you used and mention any conflict.",
+    "answer": "**Member tier counts:** 1,022 stores carry all styles \u2192 582 have every exact size \u2192 **147** can do the 30-minute fitting and then the 60-minute hem inside the window and within budget. [Query Result] [Query Result]\n\n**The exact-size step loses more stores: 440, against 435 at the fitting/hem/budget step.** The gap is only 5 stores.\n\n| tier | rows_n | stores | all_styles | exact_sizes_any | exact_sizes_nested | ready | ready_nested | gr | rr |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| public | 1200 | 1200 | 1022 | 582 | 582 | 75 | 75 | [\"style-1\"] | [\"ready-1\"] |\n| member | 1200 | 1200 | 1022 | 582 | 582 | 147 | 147 | [\"style-1\"] | [\"ready-1\"] |\n\n**Definition and conflict:** For sizes, fitting, hem and budget I used the definitions in the outfit_service metric view. For all styles I used `styles_present`. [sample_catalog.lab_b.outfit_service] Conflict: the merchandising view uses the name \"party_ready_stores\" for its count, but it only counts stores carrying all styles (1,022), so I didn't treat it as party-ready. [sample_catalog.lab_b.merchandising] Also, `styles_present` sometimes disagrees with the stock quantities, but this doesn't change any count.",
+    "statements": [
+      {
+        "sql": "SHOW CREATE TABLE `sample_catalog`.`lab_b`.`outfit_service`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SHOW CREATE TABLE `sample_catalog`.`lab_b`.`merchandising`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SHOW TABLES IN `sample_catalog`.`lab_b`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT * FROM `sample_catalog`.`lab_b`.`store_checks` LIMIT 50",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT `tier`, COUNT(*) AS rows_n, COUNT(DISTINCT `store_id`) AS stores,\n COUNT(DISTINCT CASE WHEN `styles_present`=1 THEN `store_id` END) AS all_styles,\n COUNT(DISTINCT CASE WHEN `trouser_qty`>0 AND `shirt_qty`>0 AND `belt_qty`>0 THEN `store_id` END) AS exact_sizes_any,\n COUNT(DISTINCT CASE WHEN `styles_present`=1 AND `trouser_qty`>0 AND `shirt_qty`>0 AND `belt_qty`>0 THEN `store_id` END) AS exact_sizes_nested,\n COUNT(DISTINCT CASE WHEN `trouser_qty`>0 AND `shirt_qty`>0 AND `belt_qty`>0 AND `fit_start`>=`arrival` AND `fit_free`>=30 AND `hem_start`>=`fit_start`+30 AND `hem_free`>=60 AND `hem_start`+60<=`deadline` AND `apparel_cents`+`fee_cents`<=`cap_cents` THEN `store_id` END) AS ready,\n COUNT(DISTINCT CASE WHEN `styles_present`=1 AND `trouser_qty`>0 AND `shirt_qty`>0 AND `belt_qty`>0 AND `fit_start`>=`arrival` AND `fit_free`>=30 AND `hem_start`>=`fit_start`+30 AND `hem_free`>=60 AND `hem_start`+60<=`deadline` AND `apparel_cents`+`fee_cents`<=`cap_cents` THEN `store_id` END) AS ready_nested,\n COLLECT_SET(`graph_revision`) AS gr, COLLECT_SET(`rule_revision`) AS rr\nFROM `sample_catalog`.`lab_b`.`store_checks` GROUP BY `tier`",
+        "state": "SUCCEEDED",
+        "error_class": null
+      },
+      {
+        "sql": "SELECT `tier`, MEASURE(`complete_outfit_stores`) AS complete_outfit_stores, MEASURE(`party_ready_stores`) AS party_ready_stores FROM `sample_catalog`.`lab_b`.`outfit_service` WHERE `tier`='member' GROUP BY ALL",
+        "state": "SUCCEEDED",
+        "error_class": null
+      }
+    ]
+  }
+]

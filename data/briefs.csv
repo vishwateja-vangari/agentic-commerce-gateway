@@ -1,0 +1,11 @@
+jacket,fit,fabric,acceptable,generic,preferences,personal
+burgundy,relaxed,natural,CE,A,B,C
+burgundy,slim,any,AD,A,A,A
+burgundy,slim,natural,D,A,D,D
+burgundy,relaxed,linen,E,A,E,E
+tan,relaxed,natural,B,A,B,B
+tan,slim,any,D,A,A,D
+tan,relaxed,linen,-,A,E,-
+black,slim,any,AD,A,A,A
+black,relaxed,wool,B,A,B,B
+black,slim,linen,-,A,-,-

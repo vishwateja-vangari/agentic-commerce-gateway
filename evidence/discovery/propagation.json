@@ -1,0 +1,8 @@
+{
+  "policy_write_ms": 1631.06,
+  "feature_build_ms": 2162.85,
+  "start_to_validation_s": 6.8436,
+  "publication_to_verified_read_s": 42.1292,
+  "activation_ms": 0.028084003133699298,
+  "start_to_first_web_response_s": 49.1417
+}

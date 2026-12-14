@@ -1,0 +1,6 @@
+rank,look,fit,trouser_fabric,trousers,shirt,bow_tie,shirt_fabric,standard_hem,store_replay
+1,A,slim,blend,T1-34x32,S1-M,BT1-16,cotton,1,0
+2,B,relaxed,wool,T2-34x32,S2-M,BT2-16,cotton,1,0
+3,C,relaxed,wool,T3-34x32,S3-M,BT3-16,cotton,1,1
+4,D,slim,wool,T4-34x32,S3-M,BT3-16,cotton,1,0
+5,E,relaxed,linen,T5-34x32,S4-M,BT3-16,cotton,1,0

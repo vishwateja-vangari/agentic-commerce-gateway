@@ -1,0 +1,27 @@
+<figure class="figure gateway-lab" id="ontology" aria-label="Interactive shopping model">
+  <div class="ontology-demo">
+    <p>The retailer’s graph pairs the jacket with wool and linen outfits. A 95% natural-fiber rule excludes the 90% wool option. Enable JavaScript to explore both policies.</p>
+    <template>
+      <style>/* STYLES */</style>
+      <div class="box" role="group" aria-label="Explore the eveningwear example">
+        <div class="head">
+          <span>Interactive · synthetic data</span>
+        </div>
+        <div class="bar">
+          <nav aria-label="Choose a diagram">
+            <button type="button" aria-pressed="true">Personalization</button>
+            <button type="button" aria-pressed="false">Store eligibility</button>
+            <button type="button" aria-pressed="false">Catalog lineage</button>
+          </nav>
+          <div class="controls" id="controls"></div>
+        </div>
+        <div id="chart"></div>
+        <div id="compact"></div>
+        <section id="details" aria-live="polite"></section>
+      </div>
+    </template>
+    <script type="application/json" class="fixture"><!-- DATA --></script>
+    <script>/* SCRIPT */</script>
+  </div>
+  <figcaption>This interactive model uses saved results. Changing a control leaves the Databricks policies unchanged.</figcaption>
+</figure>

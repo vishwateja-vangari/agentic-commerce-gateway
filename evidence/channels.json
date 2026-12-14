@@ -1,0 +1,387 @@
+[
+  {
+    "profile": "guest",
+    "input": {},
+    "web": {
+      "status": "ask_jacket_and_sizes"
+    },
+    "mobile": {
+      "status": "ask_jacket_and_sizes"
+    },
+    "assistant": {
+      "status": "ask_jacket_and_sizes"
+    }
+  },
+  {
+    "profile": "guest",
+    "input": {
+      "jacket": "burgundy",
+      "sizes": "34x30/M/16"
+    },
+    "web": {
+      "status": "no_complete_offer"
+    },
+    "mobile": {
+      "status": "no_complete_offer"
+    },
+    "assistant": {
+      "status": "no_complete_offer"
+    }
+  },
+  {
+    "profile": "guest",
+    "input": {
+      "jacket": "burgundy",
+      "sizes": "34x30/M/16",
+      "cap_cents": 35400
+    },
+    "web": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 5500,
+      "total_cents": 35400,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    },
+    "mobile": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 5500,
+      "total_cents": 35400,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    },
+    "assistant": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 5500,
+      "total_cents": 35400,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    }
+  },
+  {
+    "profile": "standard",
+    "input": {},
+    "web": {
+      "status": "no_complete_offer"
+    },
+    "mobile": {
+      "status": "no_complete_offer"
+    },
+    "assistant": {
+      "status": "no_complete_offer"
+    }
+  },
+  {
+    "profile": "standard",
+    "input": {
+      "cap_cents": 35400
+    },
+    "web": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 5500,
+      "total_cents": 35400,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    },
+    "mobile": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 5500,
+      "total_cents": 35400,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    },
+    "assistant": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 5500,
+      "total_cents": 35400,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    }
+  },
+  {
+    "profile": "member",
+    "input": {},
+    "web": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 0,
+      "total_cents": 29900,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    },
+    "mobile": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 0,
+      "total_cents": 29900,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    },
+    "assistant": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 0,
+      "total_cents": 29900,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    }
+  },
+  {
+    "profile": "member",
+    "input": {
+      "deadline": 1109
+    },
+    "web": {
+      "status": "no_complete_offer"
+    },
+    "mobile": {
+      "status": "no_complete_offer"
+    },
+    "assistant": {
+      "status": "no_complete_offer"
+    }
+  },
+  {
+    "profile": "member",
+    "input": {
+      "deadline": 1110
+    },
+    "web": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 0,
+      "total_cents": 29900,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    },
+    "mobile": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 0,
+      "total_cents": 29900,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    },
+    "assistant": {
+      "status": "quoted",
+      "look": "C",
+      "store": 3,
+      "items": [
+        "T3-34x32",
+        "S3-M",
+        "BT3-16"
+      ],
+      "target_inseam": 30,
+      "fitting": 990,
+      "hem": 1050,
+      "ready": 1110,
+      "fee_cents": 0,
+      "total_cents": 29900,
+      "graph": "evening-1",
+      "rule": "ready-1",
+      "condition": "standard hem subject to fitting",
+      "expires_in_seconds": 90
+    }
+  },
+  {
+    "profile": "member",
+    "input": {
+      "cap_cents": 29899
+    },
+    "web": {
+      "status": "no_complete_offer"
+    },
+    "mobile": {
+      "status": "no_complete_offer"
+    },
+    "assistant": {
+      "status": "no_complete_offer"
+    }
+  },
+  {
+    "profile": "member",
+    "input": {
+      "sizes": "36x30/M/16"
+    },
+    "web": {
+      "status": "verify_sizes"
+    },
+    "mobile": {
+      "status": "verify_sizes"
+    },
+    "assistant": {
+      "status": "verify_sizes"
+    }
+  },
+  {
+    "profile": "member",
+    "input": {
+      "fabric": "linen"
+    },
+    "web": {
+      "status": "verify_store_range",
+      "look": "E"
+    },
+    "mobile": {
+      "status": "verify_store_range",
+      "look": "E"
+    },
+    "assistant": {
+      "status": "verify_store_range",
+      "look": "E"
+    }
+  },
+  {
+    "profile": "member",
+    "input": {
+      "fit": "slim",
+      "fabric": "linen"
+    },
+    "web": {
+      "status": "no_style_match"
+    },
+    "mobile": {
+      "status": "no_style_match"
+    },
+    "assistant": {
+      "status": "no_style_match"
+    }
+  }
+]

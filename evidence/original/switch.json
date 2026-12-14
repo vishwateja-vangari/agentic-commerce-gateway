@@ -1,0 +1,237 @@
+{
+  "body": {
+    "blazer": "navy",
+    "fit": "relaxed",
+    "fabric": "natural",
+    "sizes": "34x30/M/36",
+    "cap_cents": 35000,
+    "arrival": 960,
+    "deadline": 1140
+  },
+  "releases": [
+    {
+      "revision": 1,
+      "channels": {
+        "web": {
+          "status": "quoted",
+          "look": "C",
+          "feature_revision": 1,
+          "store": 3,
+          "items": [
+            "T3-34x32",
+            "S3-M",
+            "B3-36"
+          ],
+          "target_inseam": 30,
+          "fitting": 990,
+          "hem": 1050,
+          "ready": 1110,
+          "fee_cents": 0,
+          "total_cents": 29900,
+          "graph": "style-1",
+          "rule": "ready-1",
+          "condition": "standard hem subject to fitting",
+          "expires_in_seconds": 90
+        },
+        "mobile": {
+          "status": "quoted",
+          "look": "C",
+          "feature_revision": 1,
+          "store": 3,
+          "items": [
+            "T3-34x32",
+            "S3-M",
+            "B3-36"
+          ],
+          "target_inseam": 30,
+          "fitting": 990,
+          "hem": 1050,
+          "ready": 1110,
+          "fee_cents": 0,
+          "total_cents": 29900,
+          "graph": "style-1",
+          "rule": "ready-1",
+          "condition": "standard hem subject to fitting",
+          "expires_in_seconds": 90
+        },
+        "assistant": {
+          "status": "quoted",
+          "look": "C",
+          "feature_revision": 1,
+          "store": 3,
+          "items": [
+            "T3-34x32",
+            "S3-M",
+            "B3-36"
+          ],
+          "target_inseam": 30,
+          "fitting": 990,
+          "hem": 1050,
+          "ready": 1110,
+          "fee_cents": 0,
+          "total_cents": 29900,
+          "graph": "style-1",
+          "rule": "ready-1",
+          "condition": "standard hem subject to fitting",
+          "expires_in_seconds": 90
+        },
+        "linen_history": {
+          "status": "quoted",
+          "look": "E",
+          "feature_revision": 1,
+          "store": 3,
+          "items": [
+            "T5-34x32",
+            "S4-M",
+            "B3-36"
+          ],
+          "target_inseam": 30,
+          "fitting": 990,
+          "hem": 1050,
+          "ready": 1110,
+          "fee_cents": 0,
+          "total_cents": 30900,
+          "graph": "style-1",
+          "rule": "ready-1",
+          "condition": "standard hem subject to fitting",
+          "expires_in_seconds": 90
+        },
+        "public": {
+          "status": "quoted",
+          "look": "C",
+          "feature_revision": 1,
+          "store": 3,
+          "items": [
+            "T3-34x32",
+            "S3-M",
+            "B3-36"
+          ],
+          "target_inseam": 30,
+          "fitting": 990,
+          "hem": 1050,
+          "ready": 1110,
+          "fee_cents": 5500,
+          "total_cents": 35400,
+          "graph": "style-1",
+          "rule": "ready-1",
+          "condition": "standard hem subject to fitting",
+          "expires_in_seconds": 90
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "channels": {
+        "web": {
+          "status": "quoted",
+          "look": "E",
+          "feature_revision": 2,
+          "store": 3,
+          "items": [
+            "T5-34x32",
+            "S4-M",
+            "B3-36"
+          ],
+          "target_inseam": 30,
+          "fitting": 990,
+          "hem": 1050,
+          "ready": 1110,
+          "fee_cents": 0,
+          "total_cents": 30900,
+          "graph": "style-1",
+          "rule": "ready-1",
+          "condition": "standard hem subject to fitting",
+          "expires_in_seconds": 90
+        },
+        "mobile": {
+          "status": "quoted",
+          "look": "E",
+          "feature_revision": 2,
+          "store": 3,
+          "items": [
+            "T5-34x32",
+            "S4-M",
+            "B3-36"
+          ],
+          "target_inseam": 30,
+          "fitting": 990,
+          "hem": 1050,
+          "ready": 1110,
+          "fee_cents": 0,
+          "total_cents": 30900,
+          "graph": "style-1",
+          "rule": "ready-1",
+          "condition": "standard hem subject to fitting",
+          "expires_in_seconds": 90
+        },
+        "assistant": {
+          "status": "quoted",
+          "look": "E",
+          "feature_revision": 2,
+          "store": 3,
+          "items": [
+            "T5-34x32",
+            "S4-M",
+            "B3-36"
+          ],
+          "target_inseam": 30,
+          "fitting": 990,
+          "hem": 1050,
+          "ready": 1110,
+          "fee_cents": 0,
+          "total_cents": 30900,
+          "graph": "style-1",
+          "rule": "ready-1",
+          "condition": "standard hem subject to fitting",
+          "expires_in_seconds": 90
+        },
+        "linen_history": {
+          "status": "quoted",
+          "look": "E",
+          "feature_revision": 2,
+          "store": 3,
+          "items": [
+            "T5-34x32",
+            "S4-M",
+            "B3-36"
+          ],
+          "target_inseam": 30,
+          "fitting": 990,
+          "hem": 1050,
+          "ready": 1110,
+          "fee_cents": 0,
+          "total_cents": 30900,
+          "graph": "style-1",
+          "rule": "ready-1",
+          "condition": "standard hem subject to fitting",
+          "expires_in_seconds": 90
+        },
+        "public": {
+          "status": "quoted",
+          "look": "E",
+          "feature_revision": 2,
+          "store": 3,
+          "items": [
+            "T5-34x32",
+            "S4-M",
+            "B3-36"
+          ],
+          "target_inseam": 30,
+          "fitting": 990,
+          "hem": 1050,
+          "ready": 1110,
+          "fee_cents": 5500,
+          "total_cents": 36400,
+          "graph": "style-1",
+          "rule": "ready-1",
+          "condition": "standard hem subject to fitting",
+          "expires_in_seconds": 90
+        }
+      }
+    }
+  ],
+  "stale_hold": {
+    "http": 409,
+    "status": "recheck"
+  }
+}

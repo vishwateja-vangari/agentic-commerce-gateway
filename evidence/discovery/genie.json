@@ -1,0 +1,23 @@
+[
+  {
+    "revision": 1,
+    "elapsed_s": 22.86,
+    "question": "Use only sample_catalog.party_lab.style_features. For shopper member, among candidates C and E, list the candidate, current revision, natural_eligible and affinity using the style_features metric view. Which candidates pass? Answer in under 60 words.",
+    "answer": "**C and E both pass** (natural_eligible = 1) for member, on revision 1.\n\n| candidate | revision | natural_eligible | affinity |\n| --- | --- | --- | --- |\n| C | 1 | 1 | 3 |\n| E | 1 | 1 | 1 |\n\nRevision 1 is the only one in the view, so I treated it as current. Affinity only sets the order: C (3) comes before E (1).",
+    "sql": [
+      "SHOW CREATE TABLE `sample_catalog`.`party_lab`.`style_features`",
+      "SELECT `shopper`, `candidate`, `revision`, MEASURE(`natural_eligible`) AS `natural_eligible`, MEASURE(`affinity`) AS `affinity`\nFROM `sample_catalog`.`party_lab`.`style_features`\nGROUP BY ALL ORDER BY `shopper`, `candidate`, `revision`",
+      "SELECT `candidate`, `revision`, MEASURE(`natural_eligible`) AS `natural_eligible`, MEASURE(`affinity`) AS `affinity`\nFROM `sample_catalog`.`party_lab`.`style_features`\nWHERE `shopper` = 'member' AND `candidate` IN ('C','E')\nGROUP BY ALL ORDER BY `candidate`"
+    ]
+  },
+  {
+    "revision": 2,
+    "elapsed_s": 29.76,
+    "question": "Use only sample_catalog.party_lab.style_features. For shopper member, among candidates C and E, list the candidate, current revision, natural_eligible and affinity using the style_features metric view. Which candidates pass? Answer in under 60 words.",
+    "answer": "**Only E passes** for member. Both candidates are on revision 2, the only revision in the view now.\n\n| shopper | candidate | revision | natural_eligible | affinity |\n| --- | --- | --- | --- | --- |\n| member | C | 2 | 0 | 3 |\n| member | E | 2 | 1 | 1 |\n\nC fails (natural_eligible = 0). Its affinity of 3 doesn't matter, because affinity only sets the order of looks that already pass. An earlier run showed revision 1 with both passing. The data has changed since then.",
+    "sql": [
+      "SHOW CREATE TABLE `sample_catalog`.`party_lab`.`style_features`",
+      "SELECT `shopper`, `candidate`, `revision`, MEASURE(`natural_eligible`) AS `natural_eligible`, MEASURE(`affinity`) AS `affinity`\nFROM `sample_catalog`.`party_lab`.`style_features`\nWHERE `shopper` = 'member' AND `candidate` IN ('C','E')\nGROUP BY ALL ORDER BY `candidate`, `revision`"
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "briefs": [
+    {
+      "jacket": "burgundy",
+      "fit": "relaxed",
+      "fabric": "natural",
+      "acceptable": "CE",
+      "generic": "A",
+      "preferences": "B",
+      "personal": "C"
+    },
+    {
+      "jacket": "burgundy",
+      "fit": "slim",
+      "fabric": "any",
+      "acceptable": "AD",
+      "generic": "A",
+      "preferences": "A",
+      "personal": "A"
+    },
+    {
+      "jacket": "burgundy",
+      "fit": "slim",
+      "fabric": "natural",
+      "acceptable": "D",
+      "generic": "A",
+      "preferences": "D",
+      "personal": "D"
+    },
+    {
+      "jacket": "burgundy",
+      "fit": "relaxed",
+      "fabric": "linen",
+      "acceptable": "E",
+      "generic": "A",
+      "preferences": "E",
+      "personal": "E"
+    },
+    {
+      "jacket": "tan",
+      "fit": "relaxed",
+      "fabric": "natural",
+      "acceptable": "B",
+      "generic": "A",
+      "preferences": "B",
+      "personal": "B"
+    },
+    {
+      "jacket": "tan",
+      "fit": "slim",
+      "fabric": "any",
+      "acceptable": "D",
+      "generic": "A",
+      "preferences": "A",
+      "personal": "D"
+    },
+    {
+      "jacket": "tan",
+      "fit": "relaxed",
+      "fabric": "linen",
+      "acceptable": "-",
+      "generic": "A",
+      "preferences": "E",
+      "personal": "-"
+    },
+    {
+      "jacket": "black",
+      "fit": "slim",
+      "fabric": "any",
+      "acceptable": "AD",
+      "generic": "A",
+      "preferences": "A",
+      "personal": "A"
+    },
+    {
+      "jacket": "black",
+      "fit": "relaxed",
+      "fabric": "wool",
+      "acceptable": "B",
+      "generic": "A",
+      "preferences": "B",
+      "personal": "B"
+    },
+    {
+      "jacket": "black",
+      "fit": "slim",
+      "fabric": "linen",
+      "acceptable": "-",
+      "generic": "A",
+      "preferences": "-",
+      "personal": "-"
+    }
+  ],
+  "correct": {
+    "generic": 2,
+    "preferences": 7,
+    "personal": 10
+  },
+  "each_sku": [
+    926,
+    935,
+    932
+  ],
+  "all_styles": 1022,
+  "exact": 582,
+  "fitting": 388,
+  "independent": 197,
+  "ordered": 147,
+  "scenarios": {
+    "baseline": {
+      "public": 75,
+      "member": 147
+    },
+    "extra_6pm_slot": {
+      "public": 195,
+      "member": 388
+    }
+  }
+}

@@ -1,0 +1,1309 @@
+[
+  {
+    "method": "POST",
+    "path": "/checkout-sessions",
+    "headers": {
+      "Content-Type": "application/json",
+      "UCP-Agent": "profile=\"https://platform.example/.well-known/ucp\"",
+      "Request-Id": "8c2db841-c89a-42b7-b611-b5739e0f2ebc",
+      "Idempotency-Key": "c4bdb1d7-fe6f-473f-9ce2-92a24c55c547"
+    },
+    "request": {
+      "line_items": [
+        {
+          "item": {
+            "id": "T3-34x32"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "id": "S3-M"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "id": "BT3-16"
+          },
+          "quantity": 1
+        }
+      ]
+    },
+    "body_sha256": "bc1d075c8f55229906501cbcd65d8d978ff8b611f9434ec6f7da9fdcc8223b45",
+    "status": 201,
+    "response": {
+      "ucp": {
+        "version": "2026-08-25",
+        "status": "success",
+        "capabilities": {
+          "dev.ucp.shopping.checkout": [
+            {
+              "version": "2026-08-25"
+            }
+          ]
+        },
+        "payment_handlers": {
+          "example.retailer.test": [
+            {
+              "id": "test-only",
+              "version": "2026-08-25",
+              "available_instruments": [
+                {
+                  "type": "test"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "id": "chk_183baac0c05348b37a43b787",
+      "status": "ready_for_complete",
+      "currency": "USD",
+      "line_items": [
+        {
+          "id": "li_T3-34x32",
+          "item": {
+            "id": "T3-34x32",
+            "title": "Black wool trousers",
+            "price": 14500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 14500
+            },
+            {
+              "type": "total",
+              "amount": 14500
+            }
+          ]
+        },
+        {
+          "id": "li_S3-M",
+          "item": {
+            "id": "S3-M",
+            "title": "White shirt",
+            "price": 8900
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 8900
+            },
+            {
+              "type": "total",
+              "amount": 8900
+            }
+          ]
+        },
+        {
+          "id": "li_BT3-16",
+          "item": {
+            "id": "BT3-16",
+            "title": "Black bow tie",
+            "price": 6500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 6500
+            },
+            {
+              "type": "total",
+              "amount": 6500
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 29900
+        },
+        {
+          "type": "total",
+          "amount": 29900
+        }
+      ],
+      "expires_at": "2026-12-14T04:06:07.145679+00:00",
+      "links": [
+        {
+          "type": "terms_of_service",
+          "url": "https://retailer.example/demo-terms"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/checkout-sessions/chk_183baac0c05348b37a43b787/complete",
+    "headers": {
+      "Content-Type": "application/json",
+      "UCP-Agent": "profile=\"https://platform.example/.well-known/ucp\"",
+      "Request-Id": "694186b9-1fa2-4893-9a13-55c96a9783d2",
+      "Idempotency-Key": "171ecfc8-04c1-413d-9280-638313931a5a"
+    },
+    "request": {
+      "payment": {
+        "instruments": [
+          {
+            "id": "simulated-approval",
+            "handler_id": "test-only",
+            "type": "test",
+            "selected": true
+          }
+        ]
+      }
+    },
+    "body_sha256": "bdf954a0f335e9120aa63e4421203c84afb8509c3a871f8356f8c9fe56c65740",
+    "status": 200,
+    "response": {
+      "ucp": {
+        "version": "2026-08-25",
+        "status": "success",
+        "capabilities": {
+          "dev.ucp.shopping.checkout": [
+            {
+              "version": "2026-08-25"
+            }
+          ]
+        },
+        "payment_handlers": {
+          "example.retailer.test": [
+            {
+              "id": "test-only",
+              "version": "2026-08-25",
+              "available_instruments": [
+                {
+                  "type": "test"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "id": "chk_183baac0c05348b37a43b787",
+      "status": "completed",
+      "currency": "USD",
+      "line_items": [
+        {
+          "id": "li_T3-34x32",
+          "item": {
+            "id": "T3-34x32",
+            "title": "Black wool trousers",
+            "price": 14500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 14500
+            },
+            {
+              "type": "total",
+              "amount": 14500
+            }
+          ]
+        },
+        {
+          "id": "li_S3-M",
+          "item": {
+            "id": "S3-M",
+            "title": "White shirt",
+            "price": 8900
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 8900
+            },
+            {
+              "type": "total",
+              "amount": 8900
+            }
+          ]
+        },
+        {
+          "id": "li_BT3-16",
+          "item": {
+            "id": "BT3-16",
+            "title": "Black bow tie",
+            "price": 6500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 6500
+            },
+            {
+              "type": "total",
+              "amount": 6500
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 29900
+        },
+        {
+          "type": "total",
+          "amount": 29900
+        }
+      ],
+      "expires_at": "2026-12-14T04:06:07.145679+00:00",
+      "links": [
+        {
+          "type": "terms_of_service",
+          "url": "https://retailer.example/demo-terms"
+        }
+      ],
+      "order": {
+        "id": "ord_276f8caba766b47ffd3db395",
+        "permalink_url": "https://retailer.example/orders/ord_276f8caba766b47ffd3db395"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/checkout-sessions/chk_183baac0c05348b37a43b787/complete",
+    "headers": {
+      "Content-Type": "application/json",
+      "UCP-Agent": "profile=\"https://platform.example/.well-known/ucp\"",
+      "Request-Id": "f894c6e5-f823-4a96-902e-df73a5e9a65a",
+      "Idempotency-Key": "171ecfc8-04c1-413d-9280-638313931a5a"
+    },
+    "request": {
+      "payment": {
+        "instruments": [
+          {
+            "id": "simulated-approval",
+            "handler_id": "test-only",
+            "type": "test",
+            "selected": true
+          }
+        ]
+      }
+    },
+    "body_sha256": "bdf954a0f335e9120aa63e4421203c84afb8509c3a871f8356f8c9fe56c65740",
+    "status": 200,
+    "response": {
+      "ucp": {
+        "version": "2026-08-25",
+        "status": "success",
+        "capabilities": {
+          "dev.ucp.shopping.checkout": [
+            {
+              "version": "2026-08-25"
+            }
+          ]
+        },
+        "payment_handlers": {
+          "example.retailer.test": [
+            {
+              "id": "test-only",
+              "version": "2026-08-25",
+              "available_instruments": [
+                {
+                  "type": "test"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "id": "chk_183baac0c05348b37a43b787",
+      "status": "completed",
+      "currency": "USD",
+      "line_items": [
+        {
+          "id": "li_T3-34x32",
+          "item": {
+            "id": "T3-34x32",
+            "title": "Black wool trousers",
+            "price": 14500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 14500
+            },
+            {
+              "type": "total",
+              "amount": 14500
+            }
+          ]
+        },
+        {
+          "id": "li_S3-M",
+          "item": {
+            "id": "S3-M",
+            "title": "White shirt",
+            "price": 8900
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 8900
+            },
+            {
+              "type": "total",
+              "amount": 8900
+            }
+          ]
+        },
+        {
+          "id": "li_BT3-16",
+          "item": {
+            "id": "BT3-16",
+            "title": "Black bow tie",
+            "price": 6500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 6500
+            },
+            {
+              "type": "total",
+              "amount": 6500
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 29900
+        },
+        {
+          "type": "total",
+          "amount": 29900
+        }
+      ],
+      "expires_at": "2026-12-14T04:06:07.145679+00:00",
+      "links": [
+        {
+          "type": "terms_of_service",
+          "url": "https://retailer.example/demo-terms"
+        }
+      ],
+      "order": {
+        "id": "ord_276f8caba766b47ffd3db395",
+        "permalink_url": "https://retailer.example/orders/ord_276f8caba766b47ffd3db395"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/checkout-sessions",
+    "headers": {
+      "Content-Type": "application/json",
+      "UCP-Agent": "profile=\"https://platform.example/.well-known/ucp\"",
+      "Request-Id": "33fac724-d161-4c81-8b47-fb3cd9434e64",
+      "Idempotency-Key": "792eb2ac-78d1-438b-946b-f91e0c9bae34"
+    },
+    "request": {
+      "line_items": [
+        {
+          "item": {
+            "id": "T3-34x32"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "id": "S3-M"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "id": "BT3-16"
+          },
+          "quantity": 1
+        }
+      ]
+    },
+    "body_sha256": "bc1d075c8f55229906501cbcd65d8d978ff8b611f9434ec6f7da9fdcc8223b45",
+    "status": 201,
+    "response": {
+      "ucp": {
+        "version": "2026-08-25",
+        "status": "success",
+        "capabilities": {
+          "dev.ucp.shopping.checkout": [
+            {
+              "version": "2026-08-25"
+            }
+          ]
+        },
+        "payment_handlers": {
+          "example.retailer.test": [
+            {
+              "id": "test-only",
+              "version": "2026-08-25",
+              "available_instruments": [
+                {
+                  "type": "test"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "id": "chk_e3e2b8949d79221345e45d2a",
+      "status": "ready_for_complete",
+      "currency": "USD",
+      "line_items": [
+        {
+          "id": "li_T3-34x32",
+          "item": {
+            "id": "T3-34x32",
+            "title": "Black wool trousers",
+            "price": 14500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 14500
+            },
+            {
+              "type": "total",
+              "amount": 14500
+            }
+          ]
+        },
+        {
+          "id": "li_S3-M",
+          "item": {
+            "id": "S3-M",
+            "title": "White shirt",
+            "price": 8900
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 8900
+            },
+            {
+              "type": "total",
+              "amount": 8900
+            }
+          ]
+        },
+        {
+          "id": "li_BT3-16",
+          "item": {
+            "id": "BT3-16",
+            "title": "Black bow tie",
+            "price": 6500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 6500
+            },
+            {
+              "type": "total",
+              "amount": 6500
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 29900
+        },
+        {
+          "type": "total",
+          "amount": 29900
+        }
+      ],
+      "expires_at": "2026-12-14T04:06:07.671532+00:00",
+      "links": [
+        {
+          "type": "terms_of_service",
+          "url": "https://retailer.example/demo-terms"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/checkout-sessions/chk_e3e2b8949d79221345e45d2a/complete",
+    "headers": {
+      "Content-Type": "application/json",
+      "UCP-Agent": "profile=\"https://platform.example/.well-known/ucp\"",
+      "Request-Id": "e633cc7b-9816-48b4-a3f9-542a9c8277cb",
+      "Idempotency-Key": "ccc04122-8553-4c63-8264-b9fc98902194"
+    },
+    "request": {
+      "payment": {
+        "instruments": [
+          {
+            "id": "simulated-approval",
+            "handler_id": "test-only",
+            "type": "test",
+            "selected": true
+          }
+        ]
+      }
+    },
+    "body_sha256": "bdf954a0f335e9120aa63e4421203c84afb8509c3a871f8356f8c9fe56c65740",
+    "status": 200,
+    "response": {
+      "ucp": {
+        "version": "2026-08-25",
+        "status": "success",
+        "capabilities": {
+          "dev.ucp.shopping.checkout": [
+            {
+              "version": "2026-08-25"
+            }
+          ]
+        },
+        "payment_handlers": {
+          "example.retailer.test": [
+            {
+              "id": "test-only",
+              "version": "2026-08-25",
+              "available_instruments": [
+                {
+                  "type": "test"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "id": "chk_e3e2b8949d79221345e45d2a",
+      "status": "canceled",
+      "currency": "USD",
+      "line_items": [
+        {
+          "id": "li_T3-34x32",
+          "item": {
+            "id": "T3-34x32",
+            "title": "Black wool trousers",
+            "price": 14500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 14500
+            },
+            {
+              "type": "total",
+              "amount": 14500
+            }
+          ]
+        },
+        {
+          "id": "li_S3-M",
+          "item": {
+            "id": "S3-M",
+            "title": "White shirt",
+            "price": 8900
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 8900
+            },
+            {
+              "type": "total",
+              "amount": 8900
+            }
+          ]
+        },
+        {
+          "id": "li_BT3-16",
+          "item": {
+            "id": "BT3-16",
+            "title": "Black bow tie",
+            "price": 6500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 6500
+            },
+            {
+              "type": "total",
+              "amount": 6500
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 29900
+        },
+        {
+          "type": "total",
+          "amount": 29900
+        }
+      ],
+      "expires_at": "2026-12-14T04:06:07.671532+00:00",
+      "links": [
+        {
+          "type": "terms_of_service",
+          "url": "https://retailer.example/demo-terms"
+        }
+      ],
+      "messages": [
+        {
+          "type": "info",
+          "code": "offer_changed",
+          "content": "Price, availability or policy changed. Request a fresh offer."
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/checkout-sessions",
+    "headers": {
+      "Content-Type": "application/json",
+      "UCP-Agent": "profile=\"https://platform.example/.well-known/ucp\"",
+      "Request-Id": "d51052fb-8551-4871-a39c-f3d2a1d4a2f6",
+      "Idempotency-Key": "1b653b4e-d890-4d48-b61e-f5702b5858dd"
+    },
+    "request": {
+      "line_items": [
+        {
+          "item": {
+            "id": "T5-34x32"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "id": "S4-M"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "id": "BT3-16"
+          },
+          "quantity": 1
+        }
+      ]
+    },
+    "body_sha256": "7e80b4f5d78f40a719ee4a28b3fd8c1150eecb6805658dcfc6b6944d37b8e1b8",
+    "status": 201,
+    "response": {
+      "ucp": {
+        "version": "2026-08-25",
+        "status": "success",
+        "capabilities": {
+          "dev.ucp.shopping.checkout": [
+            {
+              "version": "2026-08-25"
+            }
+          ]
+        },
+        "payment_handlers": {
+          "example.retailer.test": [
+            {
+              "id": "test-only",
+              "version": "2026-08-25",
+              "available_instruments": [
+                {
+                  "type": "test"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "id": "chk_32980d53066d45bd57f7920e",
+      "status": "ready_for_complete",
+      "currency": "USD",
+      "line_items": [
+        {
+          "id": "li_T5-34x32",
+          "item": {
+            "id": "T5-34x32",
+            "title": "Black linen trousers",
+            "price": 15500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 15500
+            },
+            {
+              "type": "total",
+              "amount": 15500
+            }
+          ]
+        },
+        {
+          "id": "li_S4-M",
+          "item": {
+            "id": "S4-M",
+            "title": "White shirt",
+            "price": 8900
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 8900
+            },
+            {
+              "type": "total",
+              "amount": 8900
+            }
+          ]
+        },
+        {
+          "id": "li_BT3-16",
+          "item": {
+            "id": "BT3-16",
+            "title": "Black bow tie",
+            "price": 6500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 6500
+            },
+            {
+              "type": "total",
+              "amount": 6500
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 30900
+        },
+        {
+          "type": "total",
+          "amount": 30900
+        }
+      ],
+      "expires_at": "2026-12-14T04:06:07.673458+00:00",
+      "links": [
+        {
+          "type": "terms_of_service",
+          "url": "https://retailer.example/demo-terms"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/checkout-sessions/chk_32980d53066d45bd57f7920e/complete",
+    "headers": {
+      "Content-Type": "application/json",
+      "UCP-Agent": "profile=\"https://platform.example/.well-known/ucp\"",
+      "Request-Id": "4b434076-10dd-4f4c-9201-238ed37c295d",
+      "Idempotency-Key": "b5e4b7c3-9e92-4a26-bd59-95fc93a31565"
+    },
+    "request": {
+      "payment": {
+        "instruments": [
+          {
+            "id": "simulated-approval",
+            "handler_id": "test-only",
+            "type": "test",
+            "selected": true
+          }
+        ]
+      }
+    },
+    "body_sha256": "bdf954a0f335e9120aa63e4421203c84afb8509c3a871f8356f8c9fe56c65740",
+    "status": 200,
+    "response": {
+      "ucp": {
+        "version": "2026-08-25",
+        "status": "success",
+        "capabilities": {
+          "dev.ucp.shopping.checkout": [
+            {
+              "version": "2026-08-25"
+            }
+          ]
+        },
+        "payment_handlers": {
+          "example.retailer.test": [
+            {
+              "id": "test-only",
+              "version": "2026-08-25",
+              "available_instruments": [
+                {
+                  "type": "test"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "id": "chk_32980d53066d45bd57f7920e",
+      "status": "completed",
+      "currency": "USD",
+      "line_items": [
+        {
+          "id": "li_T5-34x32",
+          "item": {
+            "id": "T5-34x32",
+            "title": "Black linen trousers",
+            "price": 15500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 15500
+            },
+            {
+              "type": "total",
+              "amount": 15500
+            }
+          ]
+        },
+        {
+          "id": "li_S4-M",
+          "item": {
+            "id": "S4-M",
+            "title": "White shirt",
+            "price": 8900
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 8900
+            },
+            {
+              "type": "total",
+              "amount": 8900
+            }
+          ]
+        },
+        {
+          "id": "li_BT3-16",
+          "item": {
+            "id": "BT3-16",
+            "title": "Black bow tie",
+            "price": 6500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 6500
+            },
+            {
+              "type": "total",
+              "amount": 6500
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 30900
+        },
+        {
+          "type": "total",
+          "amount": 30900
+        }
+      ],
+      "expires_at": "2026-12-14T04:06:07.673458+00:00",
+      "links": [
+        {
+          "type": "terms_of_service",
+          "url": "https://retailer.example/demo-terms"
+        }
+      ],
+      "order": {
+        "id": "ord_dfd3810e6db4b3f47fc41024",
+        "permalink_url": "https://retailer.example/orders/ord_dfd3810e6db4b3f47fc41024"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/checkout-sessions/chk_32980d53066d45bd57f7920e/complete",
+    "headers": {
+      "Content-Type": "application/json",
+      "UCP-Agent": "profile=\"https://platform.example/.well-known/ucp\"",
+      "Request-Id": "a4628501-289f-4853-94d9-4cbe9745d84c",
+      "Idempotency-Key": "b5e4b7c3-9e92-4a26-bd59-95fc93a31565"
+    },
+    "request": {
+      "payment": {
+        "instruments": [
+          {
+            "id": "simulated-approval",
+            "handler_id": "test-only",
+            "type": "test",
+            "selected": true
+          }
+        ]
+      }
+    },
+    "body_sha256": "bdf954a0f335e9120aa63e4421203c84afb8509c3a871f8356f8c9fe56c65740",
+    "status": 200,
+    "response": {
+      "ucp": {
+        "version": "2026-08-25",
+        "status": "success",
+        "capabilities": {
+          "dev.ucp.shopping.checkout": [
+            {
+              "version": "2026-08-25"
+            }
+          ]
+        },
+        "payment_handlers": {
+          "example.retailer.test": [
+            {
+              "id": "test-only",
+              "version": "2026-08-25",
+              "available_instruments": [
+                {
+                  "type": "test"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "id": "chk_32980d53066d45bd57f7920e",
+      "status": "completed",
+      "currency": "USD",
+      "line_items": [
+        {
+          "id": "li_T5-34x32",
+          "item": {
+            "id": "T5-34x32",
+            "title": "Black linen trousers",
+            "price": 15500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 15500
+            },
+            {
+              "type": "total",
+              "amount": 15500
+            }
+          ]
+        },
+        {
+          "id": "li_S4-M",
+          "item": {
+            "id": "S4-M",
+            "title": "White shirt",
+            "price": 8900
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 8900
+            },
+            {
+              "type": "total",
+              "amount": 8900
+            }
+          ]
+        },
+        {
+          "id": "li_BT3-16",
+          "item": {
+            "id": "BT3-16",
+            "title": "Black bow tie",
+            "price": 6500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 6500
+            },
+            {
+              "type": "total",
+              "amount": 6500
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 30900
+        },
+        {
+          "type": "total",
+          "amount": 30900
+        }
+      ],
+      "expires_at": "2026-12-14T04:06:07.673458+00:00",
+      "links": [
+        {
+          "type": "terms_of_service",
+          "url": "https://retailer.example/demo-terms"
+        }
+      ],
+      "order": {
+        "id": "ord_dfd3810e6db4b3f47fc41024",
+        "permalink_url": "https://retailer.example/orders/ord_dfd3810e6db4b3f47fc41024"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/checkout-sessions/chk_e3e2b8949d79221345e45d2a/complete",
+    "headers": {
+      "Content-Type": "application/json",
+      "UCP-Agent": "profile=\"https://platform.example/.well-known/ucp\"",
+      "Request-Id": "f59d8f63-7bd5-455d-8933-7174fe6fd4bf",
+      "Idempotency-Key": "ccc04122-8553-4c63-8264-b9fc98902194"
+    },
+    "request": {
+      "payment": {
+        "instruments": [
+          {
+            "id": "simulated-approval",
+            "handler_id": "test-only",
+            "type": "test",
+            "selected": true
+          }
+        ]
+      }
+    },
+    "body_sha256": "bdf954a0f335e9120aa63e4421203c84afb8509c3a871f8356f8c9fe56c65740",
+    "status": 200,
+    "response": {
+      "ucp": {
+        "version": "2026-08-25",
+        "status": "success",
+        "capabilities": {
+          "dev.ucp.shopping.checkout": [
+            {
+              "version": "2026-08-25"
+            }
+          ]
+        },
+        "payment_handlers": {
+          "example.retailer.test": [
+            {
+              "id": "test-only",
+              "version": "2026-08-25",
+              "available_instruments": [
+                {
+                  "type": "test"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "id": "chk_e3e2b8949d79221345e45d2a",
+      "status": "canceled",
+      "currency": "USD",
+      "line_items": [
+        {
+          "id": "li_T3-34x32",
+          "item": {
+            "id": "T3-34x32",
+            "title": "Black wool trousers",
+            "price": 14500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 14500
+            },
+            {
+              "type": "total",
+              "amount": 14500
+            }
+          ]
+        },
+        {
+          "id": "li_S3-M",
+          "item": {
+            "id": "S3-M",
+            "title": "White shirt",
+            "price": 8900
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 8900
+            },
+            {
+              "type": "total",
+              "amount": 8900
+            }
+          ]
+        },
+        {
+          "id": "li_BT3-16",
+          "item": {
+            "id": "BT3-16",
+            "title": "Black bow tie",
+            "price": 6500
+          },
+          "quantity": 1,
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 6500
+            },
+            {
+              "type": "total",
+              "amount": 6500
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 29900
+        },
+        {
+          "type": "total",
+          "amount": 29900
+        }
+      ],
+      "expires_at": "2026-12-14T04:06:07.671532+00:00",
+      "links": [
+        {
+          "type": "terms_of_service",
+          "url": "https://retailer.example/demo-terms"
+        }
+      ],
+      "messages": [
+        {
+          "type": "info",
+          "code": "offer_changed",
+          "content": "Price, availability or policy changed. Request a fresh offer."
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/checkout-sessions",
+    "headers": {
+      "Content-Type": "application/json",
+      "UCP-Agent": "profile=\"https://platform.example/.well-known/ucp\"",
+      "Request-Id": "41df96aa-02d1-4879-a48b-82a3a3c9f080",
+      "Idempotency-Key": "08f48772-491f-4804-bbdc-abf24d84ac32"
+    },
+    "request": {
+      "line_items": [
+        {
+          "item": {
+            "id": "T3-34x32"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "id": "S3-M"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "id": "BT3-16"
+          },
+          "quantity": 1
+        }
+      ]
+    },
+    "body_sha256": "bc1d075c8f55229906501cbcd65d8d978ff8b611f9434ec6f7da9fdcc8223b45",
+    "status": 200,
+    "response": {
+      "ucp": {
+        "version": "2026-08-25",
+        "status": "error"
+      },
+      "messages": [
+        {
+          "type": "error",
+          "code": "item_unavailable",
+          "severity": "unrecoverable",
+          "content": "Request a fresh offer for this basket."
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/checkout-sessions",
+    "headers": {
+      "Content-Type": "application/json",
+      "UCP-Agent": "profile=\"https://platform.example/.well-known/ucp\"",
+      "Request-Id": "5e33ef6b-872b-4320-880d-9fc097cc7a2c",
+      "Idempotency-Key": "792eb2ac-78d1-438b-946b-f91e0c9bae34"
+    },
+    "request": {
+      "line_items": [
+        {
+          "item": {
+            "id": "BT3-16"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "id": "S3-M"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "id": "T3-34x32"
+          },
+          "quantity": 1
+        }
+      ]
+    },
+    "body_sha256": "e7892b0c30726a95afea4889bbdfb025fed6d37276402a5f1a46bd8a20f55229",
+    "status": 409,
+    "response": {
+      "code": "idempotency_conflict",
+      "content": "This key was used with another path or payload."
+    }
+  }
+]

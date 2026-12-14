@@ -1,0 +1,62 @@
+{
+  "looks.csv": {
+    "rows": 5,
+    "sha256": "0a969dd89895c77bc62ab93b62a3c6ecf51b486a67a9132f54fc5f1150304ab7"
+  },
+  "pairings.csv": {
+    "rows": 10,
+    "sha256": "e73ced7bf0942bf10fcb3b4fd7abe16a5fcbb3f0920bf3d549b48bbfa7d7b2b8"
+  },
+  "profiles.csv": {
+    "rows": 4,
+    "sha256": "08d87173c29cbb7282165ad76a4c807003393b618c9f61c1b1abe46a9c4d26bc"
+  },
+  "briefs.csv": {
+    "rows": 10,
+    "sha256": "68183e31c5e7fd4ea08c05188c4ec524f387c9c9b4f4676a4ea622dea8e4e961"
+  },
+  "store_locations.csv": {
+    "rows": 1200,
+    "sha256": "9dabc4928847ff85477e74f997c3705c6abbfc184ac1968ed57c120b45b55193"
+  },
+  "zip_points.csv": {
+    "rows": 2,
+    "sha256": "c8ba41959eff411a9a5527def6ca8e2470e7c83d6ef37da8a83ec84f41a7221e"
+  },
+  "fibers.csv": {
+    "rows": 10,
+    "sha256": "5b80d96dbc5f324111e9485591f8bd9b4f875ec23bae6e5568b00818357a62cb"
+  },
+  "retained.csv": {
+    "rows": 4,
+    "sha256": "599e5a6a7ed7c0a7942b8c94a29051a23c35b5fe9f77ac4acdf43d9302399c14"
+  },
+  "policies.csv": {
+    "rows": 2,
+    "sha256": "6f31eb839b91d6ebdde730cc0a4ac679f033a3303553af02ef34fbf1280d66cf"
+  },
+  "nearby.csv": {
+    "rows": 15,
+    "sha256": "3468d0df42cff6553ad08b90827a171dbd12a58e5bd691b4b86ae942b168bc25"
+  },
+  "stock.csv": {
+    "rows": 7200,
+    "sha256": "d663c89c8f30bc894533b5350a72fabcf77d35152a9e089c8ab6adbd5ad7116f"
+  },
+  "price.csv": {
+    "rows": 3600,
+    "sha256": "dddba57d703db7246a8860c1065c428411de0aa73759fb275fc5b5464872b84c"
+  },
+  "workshop.csv": {
+    "rows": 1200,
+    "sha256": "a85acf4c180201692c6d6caf3a6aa2259db63df253887104f3772088fd29785e"
+  },
+  "store_checks.csv": {
+    "rows": 2400,
+    "sha256": "15d9a4fb55d427d053d3c2d50c304a0bac29334658dbb90f3816625b4b67e43d"
+  },
+  "decisions.csv": {
+    "rows": 2400,
+    "sha256": "69affd2561e01016f7e55d008a65bd7d34872ace635afd99a266b9da19f2c02a"
+  }
+}
